@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<link rel="stylesheet" href="board.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.js"></script>
+
+<body>
+
+<canvas id="myChart" style="width:100%;max-width:600px"></canvas>
+
+<script>
+    // red, green, blue, brown, purple, yellow, orange, light blue
+let xValues = ["Start", "Rocky Reef", "Salty Sea", "Glacial Grounds", "Roaring Rainforest", "Jolly Jungle", "Neutral","Polar Point", "Sizzling Sands", "Dusty Desert"];
+let yValues = [20, 20, 20, 20, 20, 20, 20, 20, 20, 20];
+let barColors = [
+  "#000000",  //start - okay
+  "#ff8533", // rocky reef - okay
+  "#0000ff", // salty sea - okay
+  "#00ccff", //glacial grounds - okay
+  "#1e7145", // roaring rainforest
+  "#e60000", // jolly jungle
+  "#b3b3b3", //neutral
+  "#8600b3", // polar point 
+  "#ffff4d", //sizzling sands
+  "#663300", // dusty desert
+];
+
+
+new Chart("myChart", {
+  type: "doughnut",
+  data: {
+    labels: xValues,
+    datasets: [{
+      backgroundColor: barColors,
+      borderColor: "#000000",
+      borderWidth: 3,
+      data: yValues
+    }]
+  },
+  options: {
+   
+    title: {
+      display: true,
+      text: "SAVE THE TURTLES NOW"
+    }
+  }
+});
+</script>
+
+</body>
+</html>
